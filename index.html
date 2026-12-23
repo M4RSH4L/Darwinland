@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>DarwinLand: la misión de tu hijo</title>
+  <meta name="description" content="Presentación interactiva y gamificada de DarwinLand, escuela online para niños. La familia responde preguntas, ve el diagnóstico de la clase, elige grupo y horario y revisa los planes.">
+  <link rel="icon" href="assets/mascota-mono.jpg" type="image/jpeg">
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Fredoka:wght@600;700&family=Montserrat:ital,wght@0,500;0,700;1,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <img src="assets/logo-darwinland.jpg" alt="DarwinLand">
+    <nav>
+      <a href="#resultado">1. Resultado</a>
+      <a href="#curso">2. Curso</a>
+      <a href="#m4">3. Grupo</a>
+      <a href="#precios">4. Plan</a>
+    </nav>
+    <div class="bar"><i id="xp"></i></div>
+  </header>
+
+  <div class="stage" id="stage">
+    <span class="fl" style="left:5%;top:12%">🎮</span>
+    <span class="fl" style="right:8%;top:9%">🎨</span>
+    <span class="fl" style="left:46%;bottom:6%">🚀</span>
+    <span class="fl" style="right:40%;top:5%">⭐</span>
+    <section class="hero">
+      <div>
+        <h1>Hoy <span class="n">tu hijo</span> puede crear <em id="w">su videojuego</em></h1>
+        <p><b>Clases online en vivo para niños de 7 a 12 años.</b> Aprenden creando proyectos propios, en grupos reducidos.</p>
+        <p>Toca lo que te dan ganas de inventar:</p>
+        <div class="q" id="pick">
+          <button type="button">su videojuego</button>
+          <button type="button">su mundo 3D</button>
+          <button type="button">su héroe anime</button>
+        </div>
+        <div class="q">
+          <input id="name" placeholder="¿Cómo te llamas?" aria-label="Nombre del alumno">
+          <a class="btn" href="#resultado">Ver mi resultado</a>
+        </div>
+      </div>
+      <button type="button" id="mono" aria-label="Saludar al mono">
+        <img src="assets/mascota-mono.jpg" alt="Mono de DarwinLand">
+        <b id="say">¡Tócame!</b>
+      </button>
+    </section>
+  </div>
+
+  <section id="resultado">
+    <h2>El primer paso ya está dado</h2>
+    <p>Esto es lo que vimos hoy en la clase de <span class="n">tu hijo</span>.</p>
+    <div class="c rep" id="res" aria-live="polite">El informe aparece aquí.</div>
+    <details class="c">
+      <summary>Para el profe: completar observaciones</summary>
+      <div id="diag"></div>
+      <button type="button" class="go" id="see">Crear informe</button>
+    </details>
+    <p><b>En un año, ¿qué les gustaría ver?</b></p>
+    <div class="q" data-k="meta">
+      <button type="button">Más confianza</button>
+      <button type="button">Más concentración</button>
+      <button type="button">Que termine lo que empieza</button>
+      <button type="button">Habilidades para su futuro</button>
+    </div>
+  </section>
+
+  <div class="epic" id="curso">
+    <section>
+      <h2>¿Qué quiere crear primero?</h2>
+      <div class="g">
+        <article class="course">
+          <svg viewBox="0 0 360 230" role="img" aria-label="Editor 3D con un objeto y flechas en los ejes X, Y y Z">
+            <rect width="360" height="230" fill="#3b3f4a"/>
+            <rect width="360" height="24" fill="#23252d"/>
+            <path d="M10 12h40M62 12h30M104 12h36" stroke="#8a90a0" stroke-width="5"/>
+            <path d="M0 170L120 90h150l90 60M40 230l120-140M150 230l50-140M270 230l-30-140M0 195h360M30 150h330M80 117h240" stroke="#656b7a" fill="none"/>
+            <path d="M130 120l45-20 50 18-45 22z" fill="#8fd8ff"/>
+            <path d="M130 120l50 20v55l-50-22z" fill="#2f8fe0"/>
+            <path d="M180 140l45-22v53l-45 24z" fill="#1c6fc0"/>
+            <path d="M130 120l45-20 50 18v53l-45 24-50-22z" fill="none" stroke="#fff" stroke-width="2"/>
+            <g class="giz" stroke-width="5" font-weight="700" font-size="15">
+              <path d="M178 135V55" stroke="#35e06f"/>
+              <path d="M178 42l-9 18h18z" fill="#35e06f"/>
+              <path d="M178 135l90 30" stroke="#ff4d5e"/>
+              <path d="M282 170l-20-15-5 17z" fill="#ff4d5e"/>
+              <path d="M178 135l-80 38" stroke="#3d8bff"/>
+              <path d="M85 179l21-1-8-16z" fill="#3d8bff"/>
+              <text x="192" y="55" fill="#35e06f">Y</text>
+              <text x="283" y="160" fill="#ff4d5e">X</text>
+              <text x="78" y="160" fill="#7db0ff">Z</text>
+            </g>
+          </svg>
+          <h3>Roblox Studio y modelado 3D</h3>
+          <p>Mueve objetos en los ejes X, Y y Z, construye mundos y programa en Lua su propio juego.</p>
+          <button type="button" class="go" data-r="0">Quiero este</button>
+        </article>
+
+        <article class="course">
+          <div class="cmp" id="cmp">
+            <img src="assets/anime-color.jpg" alt="Retratos anime a color">
+            <img class="top" src="assets/anime-boceto.jpg" alt="Boceto original">
+          </div>
+          <input id="cmp-range" type="range" value="45" aria-label="Del boceto al color">
+          <small>Desliza: del boceto al color (color de ejemplo).</small>
+          <h3>Dibujo digital y anime</h3>
+          <p>Personajes, expresiones, color y escenarios con un estilo propio.</p>
+          <button type="button" class="go" data-r="1">Quiero este</button>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <section class="band b2">
+    <h2>Aprende haciendo: <mark>70% práctica</mark></h2>
+    <div class="g">
+      <div class="c top0">
+        <span class="ic">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c1 1 1 2 1 2h6s0-1 1-2a6 6 0 0 0-4-10"/></svg>
+        </span>
+        <h3>Proyectos propios</h3>Cada tema termina en algo que puede mostrar.
+      </div>
+      <div class="c top1">
+        <span class="ic">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12h.01M3 12c0-6 18-6 18 0S3 18 3 12M7.5 4C13 1 22 17 16.500 20S2 7 7.500 4"/></svg>
+        </span>
+        <h3>STEAM</h3>Ciencia, tecnología, ingeniería, arte y matemática en un mismo reto.
+      </div>
+      <div class="c top2">
+        <span class="ic">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6m8 0a3 3 0 1 0 0-6M2 20c0-7 12-7 12 0m2-6c4 0 6 2 6 6"/></svg>
+        </span>
+        <h3>En equipo</h3>Escucha, propone y resuelve con otros niños.
+      </div>
+      <div class="c top3">
+        <span class="ic">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg>
+        </span>
+        <h3>IA con criterio</h3>Aprende a preguntar, revisar y decidir. La idea sigue siendo suya.
+      </div>
+    </div>
+  </section>
+
+  <section class="band b1">
+    <div class="two">
+      <svg class="fam" viewBox="0 0 320 230" role="img" aria-label="Una mamá y su hijo aprenden juntos frente a la computadora">
+        <circle cx="160" cy="115" r="112" fill="#bfe6f8"/>
+        <path d="M62 210c0-90 100-90 100 0" fill="#ff8ad0"/>
+        <circle cx="112" cy="90" r="38" fill="#5b3425"/>
+        <circle cx="117" cy="96" r="29" fill="#f2b98f"/>
+        <path d="M87 88q15-35 58-8q-30 2-58 8" fill="#5b3425"/>
+        <path d="M172 210c0-68 82-68 82 0" fill="#007bff"/>
+        <circle cx="208" cy="126" r="27" fill="#e9a97c"/>
+        <path d="M180 122q4-38 40-27q22 7 16 30q-24-18-56-3" fill="#2d211d"/>
+        <path d="M108 100q6 6 12 0m14 0q5 6 11 0M110 112q12 11 24 0M196 128h.1M217 128h.1M198 138q9 9 19 0" fill="none" stroke="#3a241c" stroke-width="3.500" stroke-linecap="round"/>
+        <path d="M112 160h100l12 50H124z" fill="#44443f"/>
+        <circle cx="168" cy="185" r="8" fill="#cff53f"/>
+        <rect x="30" y="208" width="260" height="10" rx="5" fill="#c98e5a"/>
+        <text x="250" y="65" font-size="30">💡</text>
+        <text x="30" y="70" font-size="26">⭐</text>
+      </svg>
+      <div>
+        <h2>Tú lo acompañas, <mark>nosotros lo guiamos</mark></h2>
+        <p>No necesitas saber de programación. Basta con mirar lo que creó y preguntarle cómo lo hizo.</p>
+        <p class="pill">💬 «¿Me enseñas tu proyecto?»</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Esto crean <mark>nuestros estudiantes</mark></h2>
+    <div class="g pics">
+      <img src="assets/proyecto-paisaje.jpg" alt="Paisaje digital">
+      <img src="assets/proyecto-ballena.jpg" alt="Ballena en el cielo">
+      <img src="assets/proyecto-bocetos.jpg" alt="Bocetos de rostros">
+      <img src="assets/proyecto-personaje.jpg" alt="Ilustración de personaje">
+    </div>
+    <p><span class="tag">¿Cuál te gustaría hacer a tu manera?</span></p>
+  </section>
+
+  <section class="band lime">
+    <h2>Termina con un juego propio y su certificado</h2>
+    <div class="two">
+      <figure>
+        <div class="cert">
+          <img src="assets/certificado-modelo.jpg" alt="Modelo de certificado DarwinLand">
+          <b><span class="n">Nombre de tu hijo</span></b>
+          <i>MUESTRA</i>
+        </div>
+        <figcaption>Certificado del curso, con mentor y firma de la dirección.</figcaption>
+      </figure>
+      <figure>
+        <div class="shot">
+          <svg viewBox="0 0 360 250" role="img" aria-label="Ejemplo ilustrativo de un videojuego de plataformas">
+            <rect width="360" height="250" fill="#027fff"/>
+            <g fill="#fff" opacity=".35">
+              <rect x="30" y="40" width="70" height="18" rx="9"/>
+              <rect x="250" y="70" width="80" height="18" rx="9"/>
+            </g>
+            <rect y="225" width="360" height="25" fill="#ff7bf2"/>
+            <g stroke="#10245c" stroke-width="3">
+              <path d="M15 185h80v20H15zM135 160h60v20h-60zM230 130h50v20h-50zM300 100h50v20h-50z" fill="#c8fb3a"/>
+              <g class="hop">
+                <path d="M148 122h26v24h-26z" fill="#ff7bf2"/>
+                <path d="M150 100h22v22h-22z" fill="#ffd2b0"/>
+                <path d="M152 146v14m18-14v14"/>
+              </g>
+              <path d="M338 100V55"/>
+              <path d="M338 55l-26 9 26 10z" fill="#fff"/>
+              <g fill="#ffd93b">
+                <circle cx="80" cy="155" r="9"/>
+                <circle cx="255" cy="100" r="9"/>
+              </g>
+            </g>
+            <rect x="10" y="10" width="112" height="22" rx="11" fill="#fff"/>
+            <text x="22" y="25" font-size="12" font-weight="700" fill="#10245c">Nivel 3 · 2 monedas</text>
+          </svg>
+        </div>
+        <figcaption>Proyecto terminado: un juego de plataformas que puede mostrar. Imagen ilustrativa.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>La ruta de <span class="n">tu hijo</span></h2>
+    <ol class="road">
+      <li class="r0">
+        <div class="pic">
+          <svg viewBox="0 0 140 105" aria-hidden="true">
+            <path d="M45 40l25-12 25 12-25 12z" fill="#fff"/>
+            <path d="M45 40l25 12v28L45 68z" fill="#027fff"/>
+            <path d="M95 40L70 52v28l25-12z" fill="#10245c"/>
+          </svg>
+        </div>
+        <b>45 días</b>
+        <h3>Descubre</h3>
+        <ul>
+          <li>Pierde el miedo a la herramienta</li>
+          <li>Crea su primera pieza</li>
+        </ul>
+      </li>
+      <li class="r1">
+        <div class="pic">
+          <svg viewBox="0 0 140 105" aria-hidden="true">
+            <rect x="28" y="30" width="84" height="48" rx="24" fill="#10245c"/>
+            <path d="M42 54h20M52 44v20" stroke="#fff" stroke-width="6"/>
+            <circle cx="88" cy="47" r="6" fill="#c8fb3a"/>
+            <circle cx="99" cy="60" r="6" fill="#ff7bf2"/>
+          </svg>
+        </div>
+        <b>3 meses</b>
+        <h3>Construye</h3>
+        <ul>
+          <li>Completa su primer gran proyecto</li>
+          <li>Recibe su certificado</li>
+        </ul>
+      </li>
+      <li class="r2">
+        <div class="pic">
+          <svg viewBox="0 0 140 105" aria-hidden="true">
+            <rect x="25" y="28" width="48" height="56" rx="8" fill="#027fff" transform="rotate(-10 49 56)"/>
+            <rect x="48" y="22" width="48" height="60" rx="8" fill="#fff"/>
+            <rect x="70" y="30" width="45" height="56" rx="8" fill="#10245c" transform="rotate(10 92 58)"/>
+            <path d="M92 42l4 10 11 1-8 7 3 11-10-6-9 6 3-11-9-7 11-1z" fill="#c8fb3a"/>
+          </svg>
+        </div>
+        <b>6 meses</b>
+        <h3>Muestra</h3>
+        <ul>
+          <li>Arma su portafolio</li>
+          <li>Presenta su evolución</li>
+        </ul>
+      </li>
+    </ol>
+  </section>
+
+  <section class="band b1">
+    <h2>Una escuela internacional de habilidades reales en tecnología</h2>
+    <div class="bento">
+      <div class="t world">
+        <svg viewBox="0 0 200 130" aria-hidden="true">
+          <circle cx="100" cy="65" r="60" fill="none" stroke="#fff" stroke-width="2"/>
+          <path d="M40 65h120M100 5c-45 30-45 90 0 120M100 5c45 30 45 90 0 120" fill="none" stroke="#fff" opacity=".5"/>
+          <path class="fly" d="M140 35Q90-5 65 90" fill="none" stroke="#c8fb3a" stroke-width="4" stroke-dasharray="8 7"/>
+          <circle cx="140" cy="35" r="8" fill="#ff7bf2"/>
+          <circle cx="65" cy="90" r="8" fill="#c8fb3a"/>
+        </svg>
+        <h3>De Ucrania a Latinoamérica</h3>
+        <p>Clases online en vivo, desde casa.</p>
+      </div>
+      <div class="t tl"><div class="big" data-to="3700">3700+</div>estudiantes</div>
+      <div class="t tp"><div class="big" data-to="120">120+</div>profesores expertos</div>
+      <div class="t free">
+        <div><div class="big" data-to="30000">30 000+</div>niños en nuestros eventos gratuitos</div>
+        <img src="assets/mascota-mono.jpg" alt="">
+      </div>
+    </div>
+  </section>
+
+  <section class="band b1">
+    <h2>Lo puedes <mark>comprobar</mark></h2>
+    <div class="g">
+      <blockquote class="c say quote">
+        Una familia agradece la preparación profesional, la inspiración y lo interesante de las clases. Es la reseña cuyo hijo estudió diseño gráfico y modelado 3D.<br>
+        <small>Resumen traducido de <a href="https://www.education.ua/courses/company/34037/" target="_blank" rel="noopener">Education.ua</a></small>
+      </blockquote>
+      <div class="c say">
+        <b>Compruébalo tú</b>
+        <p>Mira proyectos y novedades de la escuela en su Instagram.</p>
+        <a href="https://www.instagram.com/darwinland_school/" target="_blank" rel="noopener">@darwinland_school</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="m4" class="band b2">
+    <i class="s"></i>
+    <h2>Elige su grupo</h2>
+    <p id="rec">Elijan según lo que vimos en la clase.</p>
+    <p><b>Día</b></p>
+    <div class="q" data-k="dia" data-m="4">
+      <button type="button">Lunes</button>
+      <button type="button">Miércoles</button>
+      <button type="button">Viernes</button>
+      <button type="button">Sábado</button>
+    </div>
+    <p><b>Horario (tu hora local)</b></p>
+    <div class="q" data-k="hora" data-m="4">
+      <button type="button">10:00</button>
+      <button type="button">16:00</button>
+      <button type="button">18:00</button>
+    </div>
+    <p><b>Profe</b></p>
+    <div class="q" data-k="profe" data-m="4">
+      <button type="button">Profe paso a paso: calma y acompañamiento</button>
+      <button type="button">Profe de retos: ritmo y desafíos</button>
+    </div>
+    <p><small>Horarios y cupos sujetos a confirmación.</small></p>
+  </section>
+
+  <section id="precios">
+    <h2>Reserva su lugar</h2>
+    <p><span class="tag">25% de descuento por inscribirte hoy en esta clase</span></p>
+    <div class="g">
+      <div class="c price">
+        <h3>Plan 45 días</h3>
+        <s>$132</s>
+        <div class="big">$99</div>
+        cerca de $16,50 por clase
+        <p>✓ Clases en vivo<br>✓ Grupo reducido<br>✓ Primer proyecto</p>
+        <button type="button" data-p="45 días, $99">Elegir 45 días</button>
+      </div>
+      <div class="c price top">
+        <h3>⭐ Plan 3 meses</h3>
+        <s>$252</s>
+        <div class="big">$189</div>
+        cerca de $15,75 por clase
+        <p>✓ Clases en vivo<br>✓ Grupo reducido<br>✓ Gran proyecto<br>✓ Certificado internacional</p>
+        <button type="button" data-p="3 meses, $189">Elegir 3 meses</button>
+      </div>
+      <div class="c price">
+        <h3>Plan 6 meses</h3>
+        <s>$504</s>
+        <div class="big">$378</div>
+        cerca de $15,75 por clase
+        <p>✓ Clases en vivo<br>✓ Grupo reducido<br>✓ Portafolio completo<br>✓ Certificado internacional</p>
+        <button type="button" data-p="6 meses, $378">Elegir 6 meses</button>
+      </div>
+    </div>
+    <p>Pago único en dólares. Todos parten del diagnóstico de hoy.</p>
+    <div class="c" id="sum" hidden aria-live="polite"></div>
+  </section>
+
+  <section class="band b3">
+    <img class="mini" src="assets/mascota-mono.jpg" alt="">
+    <h2>Antes de decidir</h2>
+    <details class="c">
+      <summary>¿Necesita saber programar?</summary>
+      <p>No. Parte de lo que vimos en la clase y avanza paso a paso.</p>
+    </details>
+    <details class="c">
+      <summary>¿Cuánto tiempo le lleva?</summary>
+      <p>Una clase en vivo por semana. Lo que más ayuda es la constancia.</p>
+    </details>
+    <details class="c">
+      <summary>¿Qué equipo necesita?</summary>
+      <p>Para Roblox Studio, una computadora. Para dibujo digital, una tablet o una computadora con tableta gráfica.</p>
+    </details>
+    <details class="c">
+      <summary>¿Va a ganar dinero con Roblox?</summary>
+      <p>Aprende cómo funciona la economía de los juegos. Roblox permite canjear ganancias desde los 13 años, con requisitos propios, y no hay ingresos garantizados.</p>
+    </details>
+    <p style="text-align:center"><a class="btn" href="#precios">Reservar con 25% de descuento</a></p>
+  </section>
+
+  <a class="btn fab" id="fab" href="#precios">Ver planes</a>
+</body>
+</html>
