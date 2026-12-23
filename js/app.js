@@ -141,53 +141,7 @@
     xp();
   });
 
-  // Selección de plan y resumen copiable
-  const planButtons = document.querySelectorAll("[data-p]");
-  planButtons.forEach((btn) => {
-    btn.setAttribute("aria-pressed", "false");
-    btn.addEventListener("click", () => {
-      const studentName = $("name").value.trim() || "Alumno";
-      A.plan = btn.dataset.p;
-      planButtons.forEach((other) =>
-        other.setAttribute("aria-pressed", String(other === btn))
-      );
-      xp();
-
-      const txt = [
-        `Inscripción de ${studentName}`,
-        `Plan: ${btn.dataset.p}`,
-        `Ruta: ${A.ruta || "por definir"}`,
-        `Meta de la familia: ${A.meta || "por definir"}`,
-        `Fortaleza: ${A.fuerte || "por evaluar"} | A entrenar: ${A.crecer || "por evaluar"}`,
-        `Grupo: ${A.dia || "día por definir"} ${A.hora || ""} | ${A.profe || "profe por definir"}`,
-      ].join("\n");
-
-      const sum = $("sum");
-      sum.hidden = false;
-      sum.innerHTML =
-        '<h3>¡Plan elegido! Tu asesor confirma el cupo y el pago.</h3><p style="white-space:pre-line"></p><button type="button" class="go">Copiar resumen</button>';
-      sum.querySelector("p").textContent = txt;
-
-      const copyBtn = sum.querySelector("button");
-      copyBtn.addEventListener("click", () => {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(txt).then(
-            () => {
-              copyBtn.textContent = "Resumen copiado";
-            },
-            () => {
-              copyBtn.textContent = "Selecciona el texto y cópialo";
-            }
-          );
-        } else {
-          copyBtn.textContent = "Selecciona el texto y cópialo";
-        }
-      });
-      sum.scrollIntoView({ block: "center" });
-    });
-  });
-
-  // Animación del hero y partículas festivas
+  // Partículas festivas y animaciones del hero
   const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
   const words = ["su videojuego", "su mundo 3D", "su héroe anime"];
   let wi = 0;
@@ -198,7 +152,7 @@
       }, 2200);
 
   function boom(el) {
-    if (calm) return;
+    if (calm || !el) return;
     const rect = el.getBoundingClientRect();
     const colors = ["#cff53f", "#ff5fbd", "#007bff"];
     for (let i = 0; i < 14; i++) {
@@ -273,11 +227,16 @@
   document.querySelectorAll("[data-to]").forEach((el) => io.observe(el));
 
   // Selección exclusiva de ruta de curso
+  const routeNames = [
+    "Scratch (7 a 9 años)",
+    "Roblox Studio y modelado 3D (9 a 12 años)",
+    "Dibujo digital y anime (9 a 12 años)",
+  ];
   const routeButtons = document.querySelectorAll("[data-r]");
   routeButtons.forEach((btn) => {
     btn.setAttribute("aria-pressed", "false");
     btn.addEventListener("click", () => {
-      A.ruta = ["Roblox Studio y modelado 3D", "Dibujo digital"][Number(btn.dataset.r)];
+      A.ruta = btn.dataset.route || routeNames[Number(btn.dataset.r)];
       routeButtons.forEach((other) => {
         const active = other === btn;
         other.setAttribute("aria-pressed", String(active));
@@ -287,6 +246,252 @@
       boom(btn);
     });
   });
+
+  // Generación de certificado final en canvas
+  const claudeDownloads = window.claude?.use
+    ? window.claude.use("downloads")
+    : Promise.resolve(null);
+
+  function certificado(box) {
+    const w = document.createElement("div");
+    w.className = "cert-box";
+    box.append(w);
+
+    const n = $("name").value.trim();
+    if (!n) {
+      w.innerHTML =
+        '<p><b>Escribe el nombre del estudiante para su certificado</b></p><input aria-label="Nombre del estudiante" placeholder="Nombre y apellido"> <button type="button" class="go">Crear certificado</button>';
+      w.querySelector("button").addEventListener("click", () => {
+        const v = w.querySelector("input").value.trim();
+        if (!v) return;
+        $("name").value = v;
+        $("name").dispatchEvent(new Event("input"));
+        w.remove();
+        certificado(box);
+      });
+      return;
+    }
+
+    const c = document.createElement("canvas");
+    c.width = 1200;
+    c.height = 850;
+    const g = c.getContext("2d");
+    const rect = (col, x, y, width, height) => {
+      g.fillStyle = col;
+      g.fillRect(x, y, width, height);
+    };
+    const tx = (text, y, font, col) => {
+      g.font = font;
+      g.fillStyle = col;
+      g.textAlign = "center";
+      g.fillText(text, 600, y, 980);
+    };
+
+    const logo = document.querySelector("header img");
+    const mono = document.querySelector("#mono img");
+
+    const draw = () => {
+      rect("#eef7ff", 0, 0, 1200, 850);
+      rect("#c8fb3a", 0, 0, 28, 850);
+      rect("#ff7bf2", 1172, 0, 28, 850);
+      rect("#027fff", 28, 822, 1144, 28);
+
+      if (logo && logo.complete && logo.naturalWidth) {
+        g.globalCompositeOperation = "multiply";
+        g.drawImage(
+          logo,
+          460,
+          45,
+          280,
+          (280 * logo.naturalHeight) / logo.naturalWidth
+        );
+        g.globalCompositeOperation = "source-over";
+      }
+
+      tx("CERTIFICADO", 220, "800 92px Montserrat,sans-serif", "#027fff");
+      tx("DarwinLand reconoce a", 290, "500 30px Montserrat,sans-serif", "#444");
+      tx(n, 400, "72px 'Lilita One',Montserrat,sans-serif", "#111");
+      rect("#ff7bf2", 300, 425, 600, 6);
+      tx(
+        "por completar con éxito su primera clase de prueba",
+        495,
+        "700 32px Montserrat,sans-serif",
+        "#222"
+      );
+      tx(
+        "y dar su primer paso creando en el mundo digital.",
+        540,
+        "500 28px Montserrat,sans-serif",
+        "#444"
+      );
+      tx(
+        new Date().toLocaleDateString("es", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        }),
+        610,
+        "500 26px Montserrat,sans-serif",
+        "#444"
+      );
+
+      const hoy = new Date();
+      const id =
+        "DL-" +
+        hoy.getFullYear() +
+        "-" +
+        [...(n.toLowerCase() + hoy.toDateString())]
+          .reduce(
+            (h, ch) => Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0,
+            2166136261
+          )
+          .toString(36)
+          .toUpperCase()
+          .padStart(7, "0");
+
+      g.font = "700 22px Montserrat,sans-serif";
+      g.fillStyle = "#555";
+      g.textAlign = "right";
+      g.fillText(`ID: ${id}`, 1145, 795);
+
+      if (mono && mono.complete && mono.naturalWidth) {
+        g.save();
+        g.beginPath();
+        g.arc(600, 715, 85, 0, Math.PI * 2);
+        g.clip();
+        g.drawImage(
+          mono,
+          515,
+          630,
+          170,
+          (170 * mono.naturalHeight) / mono.naturalWidth
+        );
+        g.restore();
+      }
+    };
+
+    w.innerHTML = "<h3>¡Primera clase superada! 🎉</h3>";
+    draw();
+    c.setAttribute("role", "img");
+    c.setAttribute("aria-label", `Certificado de ${n}`);
+    w.append(c);
+
+    if (logo && !logo.complete) logo.addEventListener("load", draw, { once: true });
+    if (mono && !mono.complete) mono.addEventListener("load", draw, { once: true });
+    if (document.fonts?.load) {
+      document.fonts.load("72px 'Lilita One'").then(draw, () => {});
+    }
+    boom(w.firstChild);
+
+    claudeDownloads.then((dl) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "go";
+      btn.textContent = "Descargar certificado";
+
+      if (dl) {
+        btn.addEventListener("click", () => {
+          c.toBlob(async (blob) => {
+            try {
+              await dl.save({
+                filename: "certificado-darwinland.png",
+                data: blob,
+              });
+              btn.textContent = "Certificado guardado";
+            } catch {
+              btn.textContent = "No se guardó. Toca para reintentar";
+            }
+          });
+        });
+        w.append(btn);
+        return;
+      }
+
+      btn.addEventListener("click", () => {
+        try {
+          c.toBlob((blob) => {
+            if (!blob) {
+              btn.textContent = "Haz clic derecho sobre el certificado para guardarlo";
+              return;
+            }
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "certificado-darwinland.png";
+            document.body.append(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            btn.textContent = "Certificado descargado";
+          });
+        } catch {
+          const hint = document.createElement("p");
+          hint.textContent =
+            "Para guardarlo, mantén presionado o haz clic derecho sobre el certificado.";
+          btn.replaceWith(hint);
+        }
+      });
+      w.append(btn);
+    });
+  }
+
+  // Selección de plan, resumen copiable y certificado
+  const planButtons = document.querySelectorAll("[data-p]");
+  planButtons.forEach((btn) => {
+    btn.setAttribute("aria-pressed", "false");
+    btn.addEventListener("click", () => {
+      const studentName = $("name").value.trim() || "Alumno";
+      A.plan = btn.dataset.p;
+      planButtons.forEach((other) =>
+        other.setAttribute("aria-pressed", String(other === btn))
+      );
+      xp();
+
+      const txt = [
+        `Inscripción de ${studentName}`,
+        `Plan: ${btn.dataset.p}`,
+        `Ruta: ${A.ruta || "por definir"}`,
+        `Meta de la familia: ${A.meta || "por definir"}`,
+        `Fortaleza: ${A.fuerte || "por evaluar"} | A entrenar: ${A.crecer || "por evaluar"}`,
+        `Grupo: ${A.dia || "día por definir"} ${A.hora || ""} | ${A.profe || "profe por definir"}`,
+      ].join("\n");
+
+      const sum = $("sum");
+      sum.hidden = false;
+      sum.innerHTML =
+        '<h3>¡Plan elegido! Tu asesor confirma el cupo y el pago.</h3><p style="white-space:pre-line"></p><button type="button" class="go">Copiar resumen</button>';
+      sum.querySelector("p").textContent = txt;
+
+      const copyBtn = sum.querySelector("button");
+      copyBtn.addEventListener("click", () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(
+            () => {
+              copyBtn.textContent = "Resumen copiado";
+            },
+            () => {
+              copyBtn.textContent = "Selecciona el texto y cópialo";
+            }
+          );
+        } else {
+          copyBtn.textContent = "Selecciona el texto y cópialo";
+        }
+      });
+
+      certificado(sum);
+      sum.scrollIntoView({ block: "start" });
+    });
+  });
+
+  // Abre automáticamente el bloque legal si llega por ancla
+  function openLegalHash() {
+    const target = location.hash ? $(location.hash.slice(1)) : null;
+    if (target && target.tagName === "DETAILS") {
+      target.open = true;
+    }
+  }
+  window.addEventListener("hashchange", openLegalHash);
+  openLegalHash();
 
   // Oculta el botón flotante cuando la sección de precios está visible
   new IntersectionObserver((entries) => {
