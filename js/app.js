@@ -447,6 +447,7 @@
       );
       xp();
 
+      const payUrl = btn.dataset.url || "";
       const txt = [
         `Inscripción de ${studentName}`,
         `Plan: ${btn.dataset.p}`,
@@ -454,15 +455,32 @@
         `Meta de la familia: ${A.meta || "por definir"}`,
         `Fortaleza: ${A.fuerte || "por evaluar"} | A entrenar: ${A.crecer || "por evaluar"}`,
         `Grupo: ${A.dia || "día por definir"} ${A.hora || ""} | ${A.profe || "profe por definir"}`,
+        ...(payUrl ? [`Link de inscripción: ${payUrl}`] : []),
       ].join("\n");
 
       const sum = $("sum");
       sum.hidden = false;
       sum.innerHTML =
-        '<h3>¡Plan elegido! Tu asesor confirma el cupo y el pago.</h3><p style="white-space:pre-line"></p><button type="button" class="go">Copiar resumen</button>';
+        '<h3>¡Plan elegido! Tu asesor confirma el cupo y el pago.</h3><p style="white-space:pre-line"></p><div class="q"></div>';
       sum.querySelector("p").textContent = txt;
 
-      const copyBtn = sum.querySelector("button");
+      const actions = sum.querySelector(".q");
+      if (payUrl) {
+        const payLink = document.createElement("a");
+        payLink.className = "btn";
+        payLink.href = payUrl;
+        payLink.target = "_blank";
+        payLink.rel = "noopener";
+        payLink.textContent = "Inscribirme ahora";
+        actions.append(payLink);
+      }
+
+      const copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.className = "go";
+      copyBtn.textContent = "Copiar resumen";
+      actions.append(copyBtn);
+
       copyBtn.addEventListener("click", () => {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(txt).then(
@@ -482,16 +500,6 @@
       sum.scrollIntoView({ block: "start" });
     });
   });
-
-  // Abre automáticamente el bloque legal si llega por ancla
-  function openLegalHash() {
-    const target = location.hash ? $(location.hash.slice(1)) : null;
-    if (target && target.tagName === "DETAILS") {
-      target.open = true;
-    }
-  }
-  window.addEventListener("hashchange", openLegalHash);
-  openLegalHash();
 
   // Oculta el botón flotante cuando la sección de precios está visible
   new IntersectionObserver((entries) => {
