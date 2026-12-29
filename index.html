@@ -6,13 +6,13 @@
   <title>DarwinLand: la misión de tu hijo</title>
   <meta name="description" content="Presentación interactiva y gamificada de DarwinLand, escuela online para niños. La familia responde preguntas, ve el diagnóstico de la clase, elige grupo y horario y revisa los planes.">
   <link rel="icon" href="assets/mascota-mono.jpg" type="image/jpeg">
-  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Fredoka:wght@600;700&family=Montserrat:ital,wght@0,500;0,700;1,800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
-  <script src="js/app.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700;800&family=Lilita+One&family=Fredoka:wght@600;700&family=Montserrat:ital,wght@0,500;0,700;1,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=20261229c">
+  <script src="js/app.js?v=20261229c" defer></script>
 </head>
 <body>
   <header>
-    <img src="assets/logo-darwinland.jpg" alt="DarwinLand">
+    <img src="assets/logo-darwinland.png" alt="DarwinLand">
     <label class="country-pick">
       <span aria-hidden="true">🌎</span>
       <select id="country" aria-label="País para horarios y precios">
@@ -357,7 +357,6 @@
     <div class="q" id="horas" data-k="hora" data-m="4">
       <span class="hint">Elige primero un día para ver los horarios disponibles.</span>
     </div>
-    <div class="urgency" id="slot-urgency" hidden aria-live="polite"></div>
     <p><b>Profe</b></p>
     <div class="q" data-k="profe" data-m="4">
       <button type="button">Profe paso a paso: calma y acompañamiento</button>
@@ -367,35 +366,38 @@
   </section>
 
   <section id="precios">
-    <h2>Reserva su lugar</h2>
-    <p><span class="tag">25% de descuento por inscribirte hoy en esta clase</span></p>
+    <h2>Elige un plan para <span class="n">tu hijo</span></h2>
+    <p id="plan-route" hidden></p>
+    <p class="plan-offer"><strong>25% de descuento</strong> Inscríbete durante la clase de hoy para aprovecharlo.</p>
+    <strong>Elige tu país</strong>
+    <div id="price-countries" role="group" aria-label="País para precios y horarios"></div>
+    <p id="price-note" aria-live="polite"></p>
     <div class="g">
       <div class="c price" data-plan-card="0">
-        <h3>Plan 45 días</h3>
-        <s class="p-old">$132 USD</s>
-        <div class="big p-local">$188.912 <span>ARS</span></div>
-        <div class="p-usd">$99 USD · ~$31.485 ARS por clase</div>
-        <p>✓ Clases en vivo<br>✓ Grupo reducido<br>✓ Primer proyecto</p>
-        <button type="button" data-p="45 días" data-usd="99" data-url="https://pay.hotmart.com/Q108194148A?off=sizeaq2t">Elegir 45 días</button>
+        <h3>45 días</h3>
+        <div class="plan-discount"><s class="original-price"></s> <strong>−25%</strong></div>
+        <div class="big p-local"></div>
+        <div class="class-count"></div>
+        <p>Crea su primer proyecto y descubre qué le gusta.</p>
+        <button type="button" data-p="45 días" data-url="https://pay.hotmart.com/Q108194148A?off=sizeaq2t">Elegir 45 días</button>
       </div>
       <div class="c price top" data-plan-card="1">
-        <h3>⭐ Plan 3 meses</h3>
-        <s class="p-old">$252 USD</s>
-        <div class="big p-local">$360.649 <span>ARS</span></div>
-        <div class="p-usd">$189 USD · ~$30.054 ARS por clase</div>
-        <p>✓ Clases en vivo<br>✓ Grupo reducido<br>✓ Gran proyecto<br>✓ Certificado internacional</p>
-        <button type="button" data-p="3 meses" data-usd="189" data-url="https://pay.hotmart.com/Q108194148A?off=9akft4eo">Elegir 3 meses</button>
+        <h3>3 meses</h3>
+        <div class="plan-discount"><s class="original-price"></s> <strong>−25%</strong></div>
+        <div class="big p-local"></div>
+        <div class="class-count"></div>
+        <p>Desarrolla un proyecto de principio a fin y recibe un certificado internacional.</p>
+        <button type="button" data-p="3 meses" data-url="https://pay.hotmart.com/Q108194148A?off=9akft4eo">Elegir 3 meses</button>
       </div>
       <div class="c price" data-plan-card="2">
-        <h3>Plan 6 meses</h3>
-        <s class="p-old">$504 USD</s>
-        <div class="big p-local">$721.297 <span>ARS</span></div>
-        <div class="p-usd">$378 USD · ~$30.054 ARS por clase</div>
-        <p>✓ Clases en vivo<br>✓ Grupo reducido<br>✓ Portafolio completo<br>✓ Certificado internacional</p>
-        <button type="button" data-p="6 meses" data-usd="378" data-url="https://pay.hotmart.com/Q108194148A?off=uo1bmgj0">Elegir 6 meses</button>
+        <h3>6 meses</h3>
+        <div class="plan-discount"><s class="original-price"></s> <strong>−25%</strong></div>
+        <div class="big p-local"></div>
+        <div class="class-count"></div>
+        <p>Arma un portafolio con sus proyectos y recibe un certificado internacional.</p>
+        <button type="button" data-p="6 meses" data-url="https://pay.hotmart.com/Q108194148A?off=uo1bmgj0">Elegir 6 meses</button>
       </div>
     </div>
-    <p id="price-note">Precios en pesos locales (según Hotmart) y en dólares. Todos parten del diagnóstico de hoy.</p>
     <div class="c" id="sum" hidden aria-live="polite"></div>
   </section>
 

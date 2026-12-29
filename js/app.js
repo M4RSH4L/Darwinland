@@ -16,9 +16,9 @@
       decimals: 0,
       taxNote: "",
       plans: [
-        { label: "45 días", usd: 99, oldUsd: 132, classes: 6, local: 188912 },
-        { label: "3 meses", usd: 189, oldUsd: 252, classes: 12, local: 360649 },
-        { label: "6 meses", usd: 378, oldUsd: 504, classes: 24, local: 721297 },
+        { label: "45 días", classes: 6, local: 188912 },
+        { label: "3 meses", classes: 12, local: 360649 },
+        { label: "6 meses", classes: 24, local: 721297 },
       ],
     },
     CL: {
@@ -33,9 +33,9 @@
       decimals: 0,
       taxNote: "IVA incluido",
       plans: [
-        { label: "45 días", usd: 99, oldUsd: 132, classes: 6, local: 126426 },
-        { label: "3 meses", usd: 189, oldUsd: 252, classes: 12, local: 241358 },
-        { label: "6 meses", usd: 378, oldUsd: 504, classes: 24, local: 482714 },
+        { label: "45 días", classes: 6, local: 126426 },
+        { label: "3 meses", classes: 12, local: 241358 },
+        { label: "6 meses", classes: 24, local: 482714 },
       ],
     },
     MX: {
@@ -50,9 +50,9 @@
       decimals: 2,
       taxNote: "IVA incluido",
       plans: [
-        { label: "45 días", usd: 99, oldUsd: 132, classes: 6, local: 2412.8 },
-        { label: "3 meses", usd: 189, oldUsd: 252, classes: 12, local: 4607.52 },
-        { label: "6 meses", usd: 378, oldUsd: 504, classes: 24, local: 9212.72 },
+        { label: "45 días", classes: 6, local: 2412.80 },
+        { label: "3 meses", classes: 12, local: 4607.52 },
+        { label: "6 meses", classes: 24, local: 9212.72 },
       ],
     },
     PE: {
@@ -67,9 +67,9 @@
       decimals: 0,
       taxNote: "",
       plans: [
-        { label: "45 días", usd: 99, oldUsd: 132, classes: 6, local: 365 },
-        { label: "3 meses", usd: 189, oldUsd: 252, classes: 12, local: 697 },
-        { label: "6 meses", usd: 378, oldUsd: 504, classes: 24, local: 1394 },
+        { label: "45 días", classes: 6, local: 365 },
+        { label: "3 meses", classes: 12, local: 697 },
+        { label: "6 meses", classes: 24, local: 1394 },
       ],
     },
     UY: {
@@ -84,9 +84,9 @@
       decimals: 0,
       taxNote: "",
       plans: [
-        { label: "45 días", usd: 99, oldUsd: 132, classes: 6, local: 4320 },
-        { label: "3 meses", usd: 189, oldUsd: 252, classes: 12, local: 8247 },
-        { label: "6 meses", usd: 378, oldUsd: 504, classes: 24, local: 16494 },
+        { label: "45 días", classes: 6, local: 4320 },
+        { label: "3 meses", classes: 12, local: 8247 },
+        { label: "6 meses", classes: 24, local: 16494 },
       ],
     },
     CO: {
@@ -101,9 +101,9 @@
       decimals: 0,
       taxNote: "",
       plans: [
-        { label: "45 días", usd: 99, oldUsd: 132, classes: 6, local: 356592 },
-        { label: "3 meses", usd: 189, oldUsd: 252, classes: 12, local: 680767 },
-        { label: "6 meses", usd: 378, oldUsd: 504, classes: 24, local: 1361534 },
+        { label: "45 días", classes: 6, local: 356592 },
+        { label: "3 meses", classes: 12, local: 680767 },
+        { label: "6 meses", classes: 24, local: 1361534 },
       ],
     },
   };
@@ -157,11 +157,6 @@
       : `${cfg.symbol}${grouped}`;
   }
 
-  function formatUsd(amount) {
-    return Number.isInteger(amount)
-      ? `$${amount} USD`
-      : `$${amount.toFixed(2).replace(".", ",")} USD`;
-  }
 
   function getTzLabel(cfg) {
     try {
@@ -310,20 +305,7 @@
     });
   });
 
-  // Agenda por día + adaptación horaria por país + urgencia por cupo
-  function updateUrgencyBanner() {
-    const box = $("slot-urgency");
-    if (!box) return;
-    if (!A.dia || !A.hora) {
-      box.hidden = true;
-      box.textContent = "";
-      return;
-    }
-    const cfg = COUNTRIES[currentCountry];
-    box.hidden = false;
-    box.textContent = `⚡ ¡Último lugar! Queda 1 cupo disponible para el ${A.dia.toLowerCase()} a las ${A.hora} (${cfg.name}). Reserva hoy antes de que se complete.`;
-  }
-
+  // Agenda por día en la hora local del país seleccionado.
   function renderHoras() {
     const horasWrap = $("horas");
     const tzLabel = $("tz-label");
@@ -336,7 +318,6 @@
     if (!A.dia || !SCHEDULE_AR[A.dia]) {
       horasWrap.innerHTML =
         '<span class="hint">Elige primero un día para ver los horarios disponibles.</span>';
-      updateUrgencyBanner();
       return;
     }
 
@@ -350,7 +331,7 @@
       btn.dataset.arHour = String(arHour);
       const isSelected = selectedBaseHour === arHour;
       btn.setAttribute("aria-pressed", String(isSelected));
-      btn.innerHTML = `<span>${localTime}</span><small class="slot-left">1 cupo</small>`;
+      btn.textContent = localTime;
 
       if (isSelected) {
         A.hora = localTime;
@@ -362,13 +343,11 @@
         [...horasWrap.children].forEach((other) =>
           other.setAttribute("aria-pressed", String(other === btn))
         );
-        updateUrgencyBanner();
         xp();
       });
 
       horasWrap.append(btn);
     });
-    updateUrgencyBanner();
   }
 
   const dayButtons = document.querySelectorAll("#dias button");
@@ -387,38 +366,38 @@
     });
   });
 
-  // Renderizado de precios locales + USD según país seleccionado
+  // Totales de pago único verificados en Hotmart el 29/12/2026.
+  const countryButtons = Object.values(COUNTRIES).map(({ code, name }) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = name;
+    button.dataset.country = code;
+    button.addEventListener("click", () => selectCountry(code));
+    $("price-countries").append(button);
+    return button;
+  });
+
   function renderPrices() {
     const cfg = COUNTRIES[currentCountry];
-    const cards = document.querySelectorAll("[data-plan-card]");
-    cards.forEach((card) => {
-      const idx = Number(card.dataset.planCard);
-      const plan = cfg.plans[idx];
-      if (!plan) return;
-
-      const oldLocal = Math.round((plan.local * 4) / 3);
-      const perClassLocal = plan.local / plan.classes;
-      const perClassUsd = plan.usd / plan.classes;
-
-      card.querySelector(".p-old").textContent =
-        `${formatMoney(oldLocal, cfg, 0)} ${cfg.currency} · $${plan.oldUsd} USD`;
-      card.querySelector(".p-local").innerHTML =
-        `${formatMoney(plan.local, cfg)} <span>${cfg.currency}</span>`;
-      const taxText = cfg.taxNote ? ` (${cfg.taxNote})` : "";
-      card.querySelector(".p-usd").textContent =
-        `${formatUsd(plan.usd)}${taxText} · ~${formatMoney(perClassLocal, cfg, 0)} (${formatUsd(perClassUsd)}) por clase`;
+    countryButtons.forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.country === currentCountry));
+    });
+    document.querySelectorAll("[data-plan-card]").forEach((card) => {
+      const plan = cfg.plans[Number(card.dataset.planCard)];
+      const total = formatMoney(plan.local, cfg);
+      const original = formatMoney(plan.local / 0.75, cfg);
+      card.querySelector(".original-price").textContent = `${original} ${cfg.currency}`;
+      card.querySelector(".p-local").innerHTML = `${total} <span>${cfg.currency}</span>`;
+      card.querySelector(".class-count").textContent = `${plan.classes} clases en vivo en grupo reducido`;
 
       const btn = card.querySelector("[data-p]");
-      btn.dataset.p = `${plan.label}, ${formatMoney(plan.local, cfg)} ${cfg.currency} (${formatUsd(plan.usd)})`;
+      btn.dataset.p = `${plan.label}, ${total} ${cfg.currency}`;
       btn.dataset.countryUrl = `${btn.dataset.url}&countrycode=${cfg.code}`;
     });
 
-    const note = $("price-note");
-    if (note) {
-      note.textContent = cfg.taxNote
-        ? `Pago único en ${cfg.currency} (${cfg.taxNote} en Hotmart para ${cfg.name}) o en dólares. Todos parten del diagnóstico de hoy.`
-        : `Pago único en ${cfg.currency} (según Hotmart para ${cfg.name}) o en dólares. Todos parten del diagnóstico de hoy.`;
-    }
+    const tax = cfg.taxNote ? ` · ${cfg.taxNote}` : "";
+    $("price-note").textContent =
+      `${cfg.name} · Pago único${tax} · Descuento ya aplicado`;
   }
 
   // Generación del informe personalizado de la primera clase
@@ -554,6 +533,8 @@
     btn.setAttribute("aria-pressed", "false");
     btn.addEventListener("click", () => {
       A.ruta = btn.dataset.route || routeNames[Number(btn.dataset.r)];
+      $("plan-route").hidden = false;
+      $("plan-route").textContent = `Ruta elegida · ${A.ruta}`;
       routeButtons.forEach((other) => {
         const active = other === btn;
         other.setAttribute("aria-pressed", String(active));
@@ -782,7 +763,12 @@
     sum.hidden = false;
     sum.innerHTML =
       '<h3>¡Plan elegido! Tu asesor confirma el cupo y el pago.</h3><p style="white-space:pre-line"></p><div class="q"></div>';
-    sum.querySelector("p").textContent = txt;
+    sum.querySelector("p").textContent = [
+      `Inscripción de ${studentName}`,
+      btn.dataset.p,
+      A.ruta,
+      A.dia && A.hora ? `${A.dia} a las ${horaText}` : "",
+    ].filter(Boolean).join("\n");
 
     const actions = sum.querySelector(".q");
     if (payUrl) {
@@ -791,7 +777,7 @@
       payLink.href = payUrl;
       payLink.target = "_blank";
       payLink.rel = "noopener";
-      payLink.textContent = "Inscribirme ahora";
+      payLink.textContent = "Continuar a Hotmart";
       actions.append(payLink);
     }
 
@@ -833,14 +819,16 @@
     });
   });
 
-  if (countrySelect) {
-    countrySelect.addEventListener("change", (e) => {
-      currentCountry = e.target.value;
-      renderHoras();
-      renderPrices();
-      renderPlanSummary(false);
-    });
+  function selectCountry(code) {
+    currentCountry = code;
+    countrySelect.value = code;
+    renderHoras();
+    renderPrices();
+    renderPlanSummary(false);
   }
+
+  $("name").addEventListener("change", () => renderPlanSummary(false));
+  countrySelect.addEventListener("change", () => selectCountry(countrySelect.value));
 
   renderHoras();
   renderPrices();
