@@ -13,6 +13,17 @@
 <body>
   <header>
     <img src="assets/logo-darwinland.jpg" alt="DarwinLand">
+    <label class="country-pick">
+      <span aria-hidden="true">🌎</span>
+      <select id="country" aria-label="País para horarios y precios">
+        <option value="AR">Argentina</option>
+        <option value="CL">Chile</option>
+        <option value="MX">México</option>
+        <option value="PE">Perú</option>
+        <option value="UY">Uruguay</option>
+        <option value="CO">Colombia</option>
+      </select>
+    </label>
     <nav>
       <a href="#resultado">1. Resultado</a>
       <a href="#curso">2. Curso</a>
@@ -302,7 +313,7 @@
           <circle cx="140" cy="35" r="8" fill="#ff7bf2"/>
           <circle cx="65" cy="90" r="8" fill="#c8fb3a"/>
         </svg>
-        <h3>De Ucrania a Latinoamérica</h3>
+        <h3>De Europa a Latinoamérica</h3>
         <p>Clases online en vivo, desde casa.</p>
       </div>
       <div class="t tl"><div class="big" data-to="3700">3700+</div>estudiantes</div>
@@ -334,18 +345,19 @@
     <h2>Elige su grupo</h2>
     <p id="rec">Elijan según lo que vimos en la clase.</p>
     <p><b>Día</b></p>
-    <div class="q" data-k="dia" data-m="4">
-      <button type="button">Lunes</button>
-      <button type="button">Miércoles</button>
-      <button type="button">Viernes</button>
-      <button type="button">Sábado</button>
+    <div class="q" id="dias" data-k="dia" data-m="4">
+      <button type="button" data-day="1">Lunes</button>
+      <button type="button" data-day="2">Martes</button>
+      <button type="button" data-day="3">Miércoles</button>
+      <button type="button" data-day="4">Jueves</button>
+      <button type="button" data-day="6">Sábado</button>
+      <button type="button" data-day="0">Domingo</button>
     </div>
-    <p><b>Horario (tu hora local)</b></p>
-    <div class="q" data-k="hora" data-m="4">
-      <button type="button">10:00</button>
-      <button type="button">16:00</button>
-      <button type="button">18:00</button>
+    <p><b>Horario (<span id="tz-label">tu hora local</span>)</b></p>
+    <div class="q" id="horas" data-k="hora" data-m="4">
+      <span class="hint">Elige primero un día para ver los horarios disponibles.</span>
     </div>
+    <div class="urgency" id="slot-urgency" hidden aria-live="polite"></div>
     <p><b>Profe</b></p>
     <div class="q" data-k="profe" data-m="4">
       <button type="button">Profe paso a paso: calma y acompañamiento</button>
@@ -358,32 +370,32 @@
     <h2>Reserva su lugar</h2>
     <p><span class="tag">25% de descuento por inscribirte hoy en esta clase</span></p>
     <div class="g">
-      <div class="c price">
+      <div class="c price" data-plan-card="0">
         <h3>Plan 45 días</h3>
-        <s>$132</s>
-        <div class="big">$99</div>
-        cerca de $16,50 por clase
+        <s class="p-old">$132 USD</s>
+        <div class="big p-local">$188.912 <span>ARS</span></div>
+        <div class="p-usd">$99 USD · ~$31.485 ARS por clase</div>
         <p>✓ Clases en vivo<br>✓ Grupo reducido<br>✓ Primer proyecto</p>
-        <button type="button" data-p="45 días, $99" data-url="https://pay.hotmart.com/Q108194148A?off=sizeaq2t">Elegir 45 días</button>
+        <button type="button" data-p="45 días" data-usd="99" data-url="https://pay.hotmart.com/Q108194148A?off=sizeaq2t">Elegir 45 días</button>
       </div>
-      <div class="c price top">
+      <div class="c price top" data-plan-card="1">
         <h3>⭐ Plan 3 meses</h3>
-        <s>$252</s>
-        <div class="big">$189</div>
-        cerca de $15,75 por clase
+        <s class="p-old">$252 USD</s>
+        <div class="big p-local">$360.649 <span>ARS</span></div>
+        <div class="p-usd">$189 USD · ~$30.054 ARS por clase</div>
         <p>✓ Clases en vivo<br>✓ Grupo reducido<br>✓ Gran proyecto<br>✓ Certificado internacional</p>
-        <button type="button" data-p="3 meses, $189" data-url="https://pay.hotmart.com/Q108194148A?off=9akft4eo">Elegir 3 meses</button>
+        <button type="button" data-p="3 meses" data-usd="189" data-url="https://pay.hotmart.com/Q108194148A?off=9akft4eo">Elegir 3 meses</button>
       </div>
-      <div class="c price">
+      <div class="c price" data-plan-card="2">
         <h3>Plan 6 meses</h3>
-        <s>$504</s>
-        <div class="big">$378</div>
-        cerca de $15,75 por clase
+        <s class="p-old">$504 USD</s>
+        <div class="big p-local">$721.297 <span>ARS</span></div>
+        <div class="p-usd">$378 USD · ~$30.054 ARS por clase</div>
         <p>✓ Clases en vivo<br>✓ Grupo reducido<br>✓ Portafolio completo<br>✓ Certificado internacional</p>
-        <button type="button" data-p="6 meses, $378" data-url="https://pay.hotmart.com/Q108194148A?off=uo1bmgj0">Elegir 6 meses</button>
+        <button type="button" data-p="6 meses" data-usd="378" data-url="https://pay.hotmart.com/Q108194148A?off=uo1bmgj0">Elegir 6 meses</button>
       </div>
     </div>
-    <p>Pago único en dólares. Todos parten del diagnóstico de hoy.</p>
+    <p id="price-note">Precios en pesos locales (según Hotmart) y en dólares. Todos parten del diagnóstico de hoy.</p>
     <div class="c" id="sum" hidden aria-live="polite"></div>
   </section>
 
